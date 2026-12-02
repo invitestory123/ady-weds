@@ -491,18 +491,14 @@ body {
   --inv-accent: color-mix(in srgb, var(--color-gold) 70%, #fff4d6);
   --inv-line: color-mix(in srgb, var(--color-gold) 45%, transparent);
   --inv-name: var(--color-gold-gradient);
-  --inv-pad-top: 30%;
-  --inv-pad-bottom: 30%;
 }
 
 .invitation-overlay {
   z-index: 20;
   opacity: 0;
   pointer-events: none;
-  background: var(--inv-art) center / cover no-repeat, var(--inv-art-color);
-  flex-direction: column;
+  background: var(--inv-art) center / 100% 100% no-repeat, var(--inv-art-color);
   transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-  display: flex;
   position: absolute;
   inset: 0;
 }
@@ -513,33 +509,27 @@ body {
 }
 
 .content-scrollable {
-  position: relative;
+  position: absolute;
+  top: 20%;
+  bottom: 18.5%;
+  left: 13.5%;
+  right: 13.5%;
   z-index: 2;
   text-align: center;
-  scrollbar-width: thin;
-  scrollbar-color: var(--inv-line) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
   flex-direction: column;
-  flex: 1;
   align-items: center;
-  padding: var(--inv-pad-top) 13% var(--inv-pad-bottom);
-  -webkit-mask-image: linear-gradient(#0000 0, #000 13% 87%, #0000 100%);
-  mask-image: linear-gradient(#0000 0, #000 13% 87%, #0000 100%);
+  padding: 10px 6px 18px;
+  -webkit-mask-image: linear-gradient(#0000 0%, #000 6%, #000 93%, #0000 100%);
+  mask-image: linear-gradient(#0000 0%, #000 6%, #000 93%, #0000 100%);
   display: flex;
   overflow-y: auto;
 }
 
 .content-scrollable::-webkit-scrollbar {
-  width: 5px;
-}
-
-.content-scrollable::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.content-scrollable::-webkit-scrollbar-thumb {
-  background: var(--inv-line);
-  border-radius: 10px;
+  display: none;
 }
 
 .animate-element {
@@ -651,7 +641,7 @@ body {
 /* 6. Interactive Heart Scratch-to-Reveal Date Card */
 .scratch-card-wrapper {
   width: 100%;
-  max-width: 290px;
+  max-width: 242px;
   margin-bottom: 22px;
   filter: drop-shadow(0 0 0.6px var(--color-gold)) drop-shadow(0 0 0.6px var(--color-gold)) drop-shadow(0 10px 22px #00000073);
 }

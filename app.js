@@ -2,10 +2,11 @@
   "use strict";
 
   const WEDDING_CONFIG = {
-    couple: "Alex & Jordan",
-    targetIso: "2026-10-24T17:00:00+05:30",
-    venue: "The Crystal Pavilion",
-    location: "Kochi, Kerala",
+    couple: "Aditya Tewari & Denitsa Dimova Tewari",
+    targetIso: "2027-05-16T12:00:00+02:00",
+    venue: "Schloss Philippsruhe",
+    location: "Hanau, Germany",
+    mapUrl: "https://share.google/pizE4mg2mcat98FrP",
   };
 
   const doorPoster = document.getElementById("doorPoster");
@@ -146,7 +147,6 @@
       const playPromise = doorVideo.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
-          // Fallback if autoplay with sound was blocked
           doorVideo.muted = true;
           isMuted = true;
           syncAudioUI();
@@ -156,7 +156,6 @@
         });
       }
 
-      // Safety fallback in case video takes longer or fails to emit 'ended'
       clearTimeout(revealFallbackTimer);
       revealFallbackTimer = setTimeout(() => {
         if (!invitationOverlay.classList.contains("revealed")) {
@@ -362,13 +361,13 @@
       "VERSION:2.0",
       "PRODID:-//InviteStory//Ivory Elegance//EN",
       "BEGIN:VEVENT",
-      "UID:alex-jordan-ivory-elegance-2026@invitestory",
-      "DTSTAMP:20261001T120000Z",
-      "DTSTART:20261024T113000Z",
-      "DTEND:20261024T173000Z",
-      "SUMMARY:Alex & Jordan Wedding Celebration",
-      `LOCATION:${WEDDING_CONFIG.venue}, ${WEDDING_CONFIG.location}`,
-      "DESCRIPTION:Celebration of Alex & Jordan. Cocktail Attire.",
+      "UID:aditya-denitsa-ivory-elegance-2027@invitestory",
+      "DTSTAMP:20261202T100000Z",
+      "DTSTART;VALUE=DATE:20270516",
+      "DTEND;VALUE=DATE:20270517",
+      `SUMMARY:${WEDDING_CONFIG.couple} Wedding — Save the Date`,
+      `LOCATION:${WEDDING_CONFIG.venue} (${WEDDING_CONFIG.mapUrl})`,
+      "DESCRIPTION:Save the date for the wedding celebration of Aditya Tewari & Denitsa Dimova Tewari. Timing to follow with the formal invitation. Preferred song: Everything by Michael Buble.",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -377,7 +376,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "alex-and-jordan-wedding.ics";
+    a.download = "aditya-and-denitsa-wedding.ics";
     document.body.appendChild(a);
     a.click();
     a.remove();

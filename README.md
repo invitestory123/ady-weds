@@ -1,19 +1,12 @@
 # Ivory Elegance — Wedding Invitation
 
-A self-contained interactive recreation of the **Ivory Elegance** digital wedding invitation design from [diy.invitestory.in](https://diy.invitestory.in/).
+Interactive digital wedding invitation recreating the **Ivory Elegance** design (`d7e975116c2`) from [diy.invitestory.in](https://diy.invitestory.in/).
 
-## Features
+## Included Files
 
-- **3D Ribboned Gates Reveal**: Ornate wrought-iron filigree double gates framed by neoclassical columns, cascading ivory roses & wisteria, and a champagne satin bow with pearl brooch that smoothly opens into a chandelier-lit grand ballroom.
-- **Atmospheric Effects**: 22 layered floating sky lanterns with flickering flames and ambient golden light-dust particles.
-- **Royal Velvet & Gold Filigree Card**: Deep crimson velvet interior (`royal` layout) with symmetric gold filigree corners, lotus arch crest, and optional `Ivory Classic` theme toggle.
-- **Interactive Heart Scratch-to-Reveal Date**: Gold-foil heart canvas with tactile pointer/touch scratching, quick reveal button, and a 70-piece gold & ivory confetti burst.
-- **Event Utilities**: Live countdown timer, event itinerary timeline, `.ics` calendar export, interactive venue directions modal, RSVP form with WhatsApp integration, Web Audio romantic harp ambiance toggle, and door-opening replay.
-
-## Running Locally
-
-Open `index.html` directly in a browser or serve the directory with any static server:
-
-```bash
-npx serve .
-```
+- `index.html` — Card stage, door cover/video/canvas reveal elements, and royal velvet invitation content.
+- `styles.css` — Exact layout, typography, lantern animations, heart scratch mask, and `royal` card styling.
+- `app.js` — Video reveal choreography, static final frame freeze, floating sky lanterns, heart scratch-to-reveal + confetti burst, live countdown, `.ics` calendar export, and location modal.
+- `assets/ivory-elegance-cover.jpg` — Ivory Elegance ornate ribboned gates cover artwork.
+- `assets/ivory-elegance-reveal.mp4` — 8-second gate-opening reveal animation into the chandelier-lit ballroom.
+- `assets/royal.webp` — Crimson velvet & antique gold filigree card background texture.

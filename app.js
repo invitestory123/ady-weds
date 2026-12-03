@@ -28,6 +28,7 @@
 
   const addToCalendarBtn = document.getElementById("addToCalendarBtn");
   const openMapBtn = document.getElementById("openMapBtn");
+  const openRsvpBtn = document.getElementById("openRsvpBtn");
   const replayBtn = document.getElementById("replayBtn");
   const toastNotice = document.getElementById("toastNotice");
 
@@ -473,6 +474,13 @@
     if (openMapBtn) {
       openMapBtn.addEventListener("click", () => {
         const modal = document.getElementById("mapModal");
+        if (modal) modal.hidden = false;
+      });
+    }
+
+    if (openRsvpBtn) {
+      openRsvpBtn.addEventListener("click", () => {
+        const modal = document.getElementById("rsvpModal");
         if (modal) modal.hidden = false;
       });
     }

@@ -8,7 +8,9 @@ Interactive digital wedding invitation recreating the **Ivory Elegance** design 
 - **Groom:** Aditya Tewari
 - **Date:** Sunday, 16th May 2027 (Save the Date; timing to follow)
 - **Venue:** Schloss Philippsruhe ([Google Maps](https://share.google/pizE4mg2mcat98FrP))
-- **WhatsApp RSVP:** `+49 176 61403256`
+- **WhatsApp RSVP:**
+  - Aditya Tewari: `+49 176 61403256`
+  - Denitsa Tewari: `+49 176 81399764`
 
 ## Included Files
 

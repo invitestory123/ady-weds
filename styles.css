@@ -1254,6 +1254,60 @@ body {
   cursor: pointer;
 }
 
+.rsvp-options-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rsvp-option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid #d4bc89;
+  background: linear-gradient(135deg, #fffdf8 0%, #f6ebd5 100%);
+  color: #292114;
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rsvp-option-btn:hover {
+  transform: translateY(-1px);
+  border-color: #b88e28;
+  box-shadow: 0 6px 18px rgba(150, 112, 31, 0.16);
+}
+
+.rsvp-option-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.rsvp-option-name {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: #2e271e;
+}
+
+.rsvp-option-phone {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #6f6250;
+}
+
+.rsvp-option-arrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8c6416;
+  white-space: nowrap;
+}
+
 .toast-notice {
   position: fixed;
   bottom: 22px;

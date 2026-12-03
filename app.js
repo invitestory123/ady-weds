@@ -10,6 +10,7 @@
   };
 
   const doorPoster = document.getElementById("doorPoster");
+  const doorHeroWrap = document.getElementById("doorHeroWrap");
   const doorVideo = document.getElementById("doorVideo");
   const staticFrameCanvas = document.getElementById("staticFrameCanvas");
   const tapOverlay = document.getElementById("tapOverlay");
@@ -175,6 +176,7 @@
     startBgm();
     if (tapOverlay) tapOverlay.classList.add("fade-out");
     if (doorPoster) doorPoster.classList.add("fade-out");
+    if (doorHeroWrap) doorHeroWrap.classList.add("fade-out");
 
     if (doorVideo) {
       doorVideo.currentTime = 0;
@@ -216,6 +218,7 @@
       doorVideo.classList.remove("playing", "active");
     }
     if (doorPoster) doorPoster.classList.remove("fade-out");
+    if (doorHeroWrap) doorHeroWrap.classList.remove("fade-out");
     if (tapOverlay) tapOverlay.classList.remove("fade-out");
 
     resetScratchHeart();

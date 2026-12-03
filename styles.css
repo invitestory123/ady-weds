@@ -211,6 +211,32 @@ body {
   pointer-events: none;
 }
 
+.door-hero-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 16%;
+  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s ease;
+}
+
+.door-hero-wrap.fade-out {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.door-couple-hero {
+  height: 66%;
+  width: auto;
+  max-width: 82%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+}
+
 .video-player {
   z-index: 1;
   opacity: 1;
@@ -238,11 +264,11 @@ body {
 .tap-to-open-overlay {
   z-index: 10;
   cursor: pointer;
-  background: linear-gradient(#0000 0%, #0000001a 60%, #0009 100%);
+  background: linear-gradient(#0000 0%, #00000014 54%, #000000b8 100%);
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding-bottom: 70px;
+  padding-bottom: 36px;
   transition: opacity 0.5s, transform 0.5s;
   display: flex;
   position: absolute;
@@ -264,16 +290,16 @@ body {
   font-weight: 400;
   line-height: 1.05;
   color: #fff5df;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
-  margin-bottom: 24px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+  margin-bottom: 14px;
 }
 
 .keyhole-pulse {
   justify-content: center;
   align-items: center;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 16px;
+  width: 60px;
+  height: 60px;
+  margin-bottom: 12px;
   display: flex;
   position: relative;
 }

@@ -19,5 +19,6 @@ Interactive digital wedding invitation recreating the **Ivory Elegance** design 
 - `app.js` — Video reveal choreography, static final frame freeze, looping BGM playback (`assets/bgm.mp3`), floating sky lanterns, heart scratch-to-reveal + confetti burst, live countdown to 16th May 2027, `.ics` calendar export, and location modal.
 - `assets/bgm.mp3` — Looping wedding background music track.
 - `assets/ivory-elegance-cover.jpg` — Ivory Elegance ornate ribboned gates cover artwork.
+- `assets/couple-hero.png` — Transparent couple portrait layered on the first-page cover.
 - `assets/ivory-elegance-reveal.mp4` — 8-second gate-opening reveal animation into the chandelier-lit ballroom.
 - `assets/royal.webp` — Crimson velvet & antique gold filigree card background texture.

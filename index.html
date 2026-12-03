@@ -22,7 +22,7 @@
     </a>
 
     <div class="action-pills">
-      <button id="audioToggleBtn" class="audio-pill-btn" type="button" aria-label="Toggle sound (Everything — Michael Bublé)" aria-pressed="false" title="Everything — Michael Bublé">
+      <button id="audioToggleBtn" class="audio-pill-btn" type="button" aria-label="Toggle background music" aria-pressed="false" title="Toggle background music">
         <svg id="audioIconOff" class="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <line x1="23" y1="9" x2="17" y2="15"></line>
@@ -91,19 +91,9 @@
           <!-- 1. Header Invocation -->
           <div class="animate-element" data-section="invocation" style="--delay: 0.1s;">
             <p id="displayBismillah" class="header-calligraphy">Together With Our Families &#9825;</p>
-            <div class="header-divider" aria-hidden="true">
-              <span class="line"></span>
-              <span class="diamond">&#9670;</span>
-              <span class="line"></span>
-            </div>
           </div>
 
-          <!-- 2. Greeting -->
-          <p id="displayGreeting" class="animate-element greeting-text" style="--delay: 0.2s;">
-            TOGETHER WITH OUR FAMILIES AND FRIENDS
-          </p>
-
-          <!-- 3. Couple Names -->
+          <!-- 2. Couple Names -->
           <div class="animate-element couple-names-block" style="--delay: 0.3s;">
             <h1 id="displayGroom" class="groom-name">Aditya Tewari</h1>
             <div id="displayConnector" class="ampersand">&amp;</div>
@@ -199,26 +189,8 @@
             </div>
           </section>
 
-          <!-- 10. Closing Quote -->
-          <blockquote class="animate-element story-quote-block" style="--delay: 0.95s;">
-            <p id="displayQuote" class="story-quote">
-              &ldquo;Two lives, two hearts, joined together in friendship, united forever in love.&rdquo;
-            </p>
-            <footer id="displayQuoteAttribution" class="story-ref">&mdash; A Celebration of Love</footer>
-          </blockquote>
-
-          <!-- 11. Song Note Pill -->
-          <div class="animate-element dress-code-wrap" style="--delay: 1.05s;">
-            <span class="dress-code-badge">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
-              </svg>
-              <span>Everything &mdash; Michael Bubl&eacute;</span>
-            </span>
-          </div>
-
-          <!-- 12. Action Buttons Grid -->
-          <div class="animate-element action-buttons-grid" style="--delay: 1.15s;">
+          <!-- 10. Action Buttons Grid -->
+          <div class="animate-element action-buttons-grid" style="--delay: 0.95s;">
             <button id="addToCalendarBtn" class="primary-gold-btn" type="button">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2"></rect>
@@ -240,7 +212,7 @@
             <a
               id="rsvpWhatsappBtn"
               class="secondary-glass-btn rsvp-link-btn"
-              href="https://wa.me/919876543210?text=Hi!%20I%20will%20be%20attending%20the%20wedding%20celebration%20of%20Aditya%20Tewari%20%26%20Denitsa%20Dimova%20Tewari%20on%2016th%20May%202027."
+              href="https://wa.me/4917661403256?text=Hi!%20I%20will%20be%20attending%20the%20wedding%20celebration%20of%20Aditya%20Tewari%20%26%20Denitsa%20Dimova%20Tewari%20on%2016th%20May%202027%20with%20x%20people."
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -302,6 +274,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Background Music -->
+  <audio id="bgmAudio" src="assets/bgm.mp3" loop preload="auto"></audio>
 
   <!-- Toast Notice -->
   <div id="toastNotice" class="toast-notice" role="status" aria-live="polite" hidden></div>

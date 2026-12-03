@@ -20,6 +20,7 @@
   const audioToggleBtn = document.getElementById("audioToggleBtn");
   const audioIconOff = document.getElementById("audioIconOff");
   const audioIconOn = document.getElementById("audioIconOn");
+  const bgmAudio = document.getElementById("bgmAudio");
 
   const scratchCanvas = document.getElementById("scratchCanvas");
   const quickRevealBtn = document.getElementById("quickRevealBtn");
@@ -30,7 +31,8 @@
   const replayBtn = document.getElementById("replayBtn");
   const toastNotice = document.getElementById("toastNotice");
 
-  let isMuted = true;
+  let userMuted = false;
+  let isPlayingBgm = false;
   let isOpeningOrOpened = false;
   let dateRevealed = false;
   let isScratching = false;
@@ -38,7 +40,7 @@
   let toastTimer = null;
 
   /* =====================================================
-     1. Toast & Audio Control
+     1. Toast & BGM Audio Control
      ===================================================== */
   function showToast(msg) {
     if (!toastNotice) return;
@@ -51,15 +53,48 @@
   }
 
   function syncAudioUI() {
+    const active = isPlayingBgm && !userMuted;
     if (doorVideo) {
-      doorVideo.muted = isMuted;
+      doorVideo.muted = true;
     }
     if (audioToggleBtn) {
-      audioToggleBtn.classList.toggle("is-playing", !isMuted);
-      audioToggleBtn.setAttribute("aria-pressed", String(!isMuted));
+      audioToggleBtn.classList.toggle("is-playing", active);
+      audioToggleBtn.setAttribute("aria-pressed", String(active));
     }
-    if (audioIconOn) audioIconOn.classList.toggle("is-hidden", isMuted);
-    if (audioIconOff) audioIconOff.classList.toggle("is-hidden", !isMuted);
+    if (audioIconOn) audioIconOn.classList.toggle("is-hidden", !active);
+    if (audioIconOff) audioIconOff.classList.toggle("is-hidden", active);
+  }
+
+  function startBgm() {
+    if (!bgmAudio || userMuted) return;
+    bgmAudio.muted = false;
+    bgmAudio.volume = 0.7;
+    const p = bgmAudio.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        isPlayingBgm = true;
+        syncAudioUI();
+      }).catch(() => {
+        isPlayingBgm = false;
+        syncAudioUI();
+      });
+    } else {
+      isPlayingBgm = !bgmAudio.paused;
+      syncAudioUI();
+    }
+  }
+
+  function toggleBgm() {
+    if (!bgmAudio) return;
+    if (isPlayingBgm && !userMuted) {
+      userMuted = true;
+      bgmAudio.pause();
+      isPlayingBgm = false;
+      syncAudioUI();
+    } else {
+      userMuted = false;
+      startBgm();
+    }
   }
 
   /* =====================================================
@@ -136,23 +171,19 @@
     if (isOpeningOrOpened) return;
     isOpeningOrOpened = true;
 
+    startBgm();
     if (tapOverlay) tapOverlay.classList.add("fade-out");
     if (doorPoster) doorPoster.classList.add("fade-out");
 
     if (doorVideo) {
       doorVideo.currentTime = 0;
-      doorVideo.muted = isMuted;
+      doorVideo.muted = true;
       doorVideo.classList.add("playing", "active");
 
       const playPromise = doorVideo.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
-          doorVideo.muted = true;
-          isMuted = true;
-          syncAudioUI();
-          doorVideo.play().catch(() => {
-            showInsideCard();
-          });
+          showInsideCard();
         });
       }
 
@@ -367,7 +398,7 @@
       "DTEND;VALUE=DATE:20270517",
       `SUMMARY:${WEDDING_CONFIG.couple} Wedding — Save the Date`,
       `LOCATION:${WEDDING_CONFIG.venue} (${WEDDING_CONFIG.mapUrl})`,
-      "DESCRIPTION:Save the date for the wedding celebration of Aditya Tewari & Denitsa Dimova Tewari. Timing to follow with the formal invitation. Preferred song: Everything by Michael Buble.",
+      "DESCRIPTION:Save the date for the wedding celebration of Aditya Tewari & Denitsa Dimova Tewari. Timing to follow with the formal invitation.",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -411,10 +442,7 @@
     }
 
     if (audioToggleBtn) {
-      audioToggleBtn.addEventListener("click", () => {
-        isMuted = !isMuted;
-        syncAudioUI();
-      });
+      audioToggleBtn.addEventListener("click", toggleBgm);
     }
 
     if (scratchCanvas) {

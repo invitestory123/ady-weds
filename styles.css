@@ -552,6 +552,10 @@ body {
 }
 
 /* 1. Invocation */
+[data-section="invocation"] {
+  margin-bottom: 20px;
+}
+
 .header-calligraphy {
   font-family: var(--font-serif);
   font-size: 1.15rem;
